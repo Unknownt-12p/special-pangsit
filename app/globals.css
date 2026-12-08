@@ -1,26 +1,83 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --color-brand-red: #E53828;
+  --color-brand-darkRed: #C1271A;
+  --color-brand-deepRed: #8F1B12;
+  --color-brand-lightRed: #FDECE9;
+  --color-brand-spritz: #EF7D1C;
+  --color-brand-sunflower: #FBC660;
+  --color-brand-cream: #FFFAEB;
+  --color-brand-dark: #231815;
+  --color-brand-gray: #6E5E58;
+  --color-brand-bg: #FFFAEB;
+
+  --shadow-soft: 0 12px 32px -6px rgba(35, 24, 21, 0.08);
+  --shadow-card: 0 4px 20px -2px rgba(229, 56, 40, 0.06), 0 2px 8px -2px rgba(35, 24, 21, 0.04);
+  --shadow-redGlow: 0 10px 25px -5px rgba(229, 56, 40, 0.28);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Marquee Animation */
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 25s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Decorative Hero Background */
+.hero-glow {
+  background:
+    radial-gradient(
+      circle at 18% 25%,
+      rgba(229, 56, 40, 0.11) 0%,
+      rgba(255, 250, 235, 0) 55%
+    ),
+    radial-gradient(
+      circle at 82% 70%,
+      rgba(239, 125, 28, 0.09) 0%,
+      rgba(255, 250, 235, 0) 50%
+    );
+}
+
+/* Custom Scrollbar for Modals & Cart Drawer */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: rgba(110, 94, 88, 0.25);
+  border-radius: 9999px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(229, 56, 40, 0.55);
 }
